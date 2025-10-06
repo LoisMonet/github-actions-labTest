@@ -1,0 +1,20 @@
+name: CI Pipeline
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@V2
+        with:
+          node-version: '24'
+      - name: Install dependencies and run tests
+        run: npm install
+      
+      - name: Run tests
+        run: npm test
